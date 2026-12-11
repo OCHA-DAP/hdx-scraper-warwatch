@@ -48,7 +48,7 @@ class TestPipeline:
             assert (
                 dataset["title"] == "Global - Armed Conflict Classifications under IHL"
             )
-            assert dataset["owner_org"] == "hdx"
+            assert dataset["owner_org"] == "war-watch"
             assert dataset["maintainer"] == "2f9fd160-2a16-49c0-89d6-0bc3230599bf"
             assert dataset["license_id"] == "cc-by"
             assert dataset["methodology"] == "Other"
@@ -76,8 +76,8 @@ class TestPipeline:
             assert [resource["name"] for resource in resources] == [
                 "global_warwatch_situations.csv",
                 "global_warwatch_conflicts.csv",
-                "global_warwatch_situations_by_country.csv",
-                "global_warwatch_conflicts_by_country.csv",
+                "warwatch_situations_by_country.csv",
+                "warwatch_conflicts_by_country.csv",
                 "global_warwatch_conflicts_history.csv",
             ]
             for resource in resources:
