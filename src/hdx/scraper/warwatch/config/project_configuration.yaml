@@ -1,0 +1,46 @@
+# Collector specific configuration
+# The source base URL is read from the WARWATCH_BASE_URL environment variable
+
+# Only used to check row and country counts, not published
+meta_file: "warwatch.json"
+
+# Monitoring baseline of War Watch, used as the dataset start date
+start_date: "2023-07-01"
+
+dataset_name: "global-armed-conflict-classifications-ihl"
+dataset_title: "Global - Armed Conflict Classifications under IHL"
+
+tags:
+  - "complex emergency-conflict-security"
+  - "conflict-violence"
+  - "human rights"
+  - "protection"
+
+# The run fails if a column name contains any of these strings
+forbidden_column_strings:
+  - "violat"
+
+# count_key: key in the meta file's counts that the file's row count must match
+resources:
+  - source_file: "warwatch_situations.csv"
+    name: "global_warwatch_situations.csv"
+    description: "One row per situation of armed conflict, with its conflicts summarised into columns. Country-level overview of the legal classification under international humanitarian law (IHL)."
+    count_key: "situations"
+    columns: [situation_id, situation_name, situation_slug, status, monitoring_since, onset_date, ended_on, record_valid_from, published_at, location_countries_iso3, location_countries_m49, location_countries, party_countries_iso3, party_countries_m49, conflict_count, conflict_ids, conflict_types, situation_url, version_post_id]
+  - source_file: "warwatch_conflicts.csv"
+    name: "global_warwatch_conflicts.csv"
+    description: "One row per armed conflict, classified as an international armed conflict (IAC), non-international armed conflict (NIAC) and/or military occupation. Use this file to count conflicts."
+    count_key: "conflicts"
+    columns: [situation_id, situation_name, situation_status, situation_url, conflict_id, conflict_short_title, conflict_name, conflict_types, monitoring_since, onset_date, ended_on, location_countries_iso3, location_countries_m49, location_countries, party_countries_iso3, party_countries_m49, state_parties, non_state_parties, coalitions, published_at, record_valid_from, conflict_url, situation_version_post_id, conflict_version_post_id, is_ongoing]
+  - source_file: "warwatch_situations_by_country.csv"
+    name: "warwatch_situations_by_country.csv"
+    description: "One row per situation and country where hostilities take place, for joining to country boundaries. Situations covering several countries are repeated, so count distinct situation_id for totals."
+    columns: [country_iso3, country_m49, country_name, situation_id, situation_name, situation_slug, situation_status, monitoring_since, onset_date, ended_on, record_valid_from, published_at, location_countries_iso3, location_countries_m49, location_countries, party_countries_iso3, party_countries_m49, conflict_count, conflict_ids, conflict_types, situation_url, version_post_id]
+  - source_file: "warwatch_conflicts_by_country.csv"
+    name: "warwatch_conflicts_by_country.csv"
+    description: "One row per conflict and country where hostilities take place, for joining to country boundaries. Conflicts spanning several countries are repeated, so count distinct conflict_id for totals."
+    columns: [country_iso3, country_m49, country_name, situation_id, situation_name, situation_status, situation_url, conflict_id, conflict_short_title, conflict_name, conflict_types, monitoring_since, onset_date, ended_on, location_countries_iso3, location_countries_m49, location_countries, party_countries_iso3, party_countries_m49, state_parties, non_state_parties, coalitions, published_at, record_valid_from, conflict_url, situation_version_post_id, conflict_version_post_id, is_ongoing]
+  - source_file: "warwatch_conflicts_history.csv"
+    name: "global_warwatch_conflicts_history.csv"
+    description: "One row per situation version and conflict, showing how each classification read during past periods. Filter is_current_version = no for superseded records only."
+    columns: [situation_id, situation_name, is_current_version, situation_record_valid_from, situation_record_valid_to, situation_published_at, situation_url, current_situation_url, situation_version_post_id, conflict_id, conflict_short_title, conflict_name, conflict_types, monitoring_since, onset_date, ended_on, conflict_record_valid_from, conflict_record_valid_to, location_countries_iso3, location_countries_m49, state_parties, non_state_parties, conflict_version_post_id]

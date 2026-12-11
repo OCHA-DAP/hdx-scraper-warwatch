@@ -1,0 +1,2 @@
+# Test fixtures must stay byte-exact (CRLF, BOM) for replay and output comparison
+tests/fixtures/** -text
