@@ -1,0 +1,23 @@
+license_id: cc-by
+methodology: Other
+methodology_other: "[War Watch's methodology page](https://warwatch.ch/our-methodology/) explains how War Watch classifies armed conflicts under international humanitarian law."
+caveats: |
+  War Watch classifies the current legal status of armed conflicts; it is not a conflict-onset database. The onset_date field is empty for most conflicts that predate War Watch monitoring. Use monitoring_since to see since when War Watch covers a conflict, but do not chart it as a start date: it equals the monitoring baseline (1 July 2023) for most rows.
+
+  Conflicts fought only between non-state armed groups have no state party, so party_countries is empty for them. This is correct data, not a gap.
+
+  The history file is shallow: few situation versions have been superseded so far, so it mostly repeats the current state.
+
+  The by-country files repeat a situation or conflict on each country it covers, so totals are inflated there: count distinct situation_id or conflict_id instead.
+
+  Violations of international humanitarian law recorded by War Watch (IHL in Focus) are deliberately not included. They are analysed as trends for a situation as a whole, not at incident or party level, so a flat list of violation types could wrongly suggest that every party to a situation committed them. They can be read in narrative form on warwatch.ch.
+dataset_source: War Watch
+package_creator: War WATCH
+private: False
+maintainer: 2f9fd160-2a16-49c0-89d6-0bc3230599bf
+owner_org: war-watch
+data_update_frequency: 14
+notes: |
+  This dataset contains the legal classification of armed conflicts under international humanitarian law (IHL) by War Watch, the conflict-monitoring portal of the Geneva Academy of International Humanitarian Law and Human Rights. It lists situations of armed conflict, the international armed conflicts (IAC), non-international armed conflicts (NIAC) and military occupations within each one, the countries where hostilities take place and the parties involved, as well as how each classification has changed over time.
+
+  Further information is available on [warwatch.ch](https://warwatch.ch).
